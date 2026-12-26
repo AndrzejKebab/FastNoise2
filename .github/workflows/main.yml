@@ -32,7 +32,7 @@ jobs:
           - os: ubuntu-latest
             name: Linux64-GCC
             cmake_options: -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             name: Linux64-Clang
             cmake_options: -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
           - os: macos-15-intel
