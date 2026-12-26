@@ -78,6 +78,12 @@ static_assert( std::is_final_v<FastSIMD::DispatchClass<CLASS, FastSIMD::FeatureS
 #include <FastNoise/Generators/Blends.inl>
 #endif
 
+#ifdef FASTSIMD_INCLUDE_HEADER_ONLY
+#include <FastNoise/Generators/ErosionFilter.h>
+#else
+#include <FastNoise/Generators/ErosionFilter.inl>
+#endif
+
 // Nodes
 // Order is important!
 // Always add to bottom of list,
@@ -143,3 +149,4 @@ FASTNOISE_REGISTER_NODE( Modulus );
 FASTNOISE_REGISTER_NODE( DomainRotatePlane );
 
 FASTNOISE_REGISTER_NODE( FractalDamped );
+FASTNOISE_REGISTER_NODE( ErosionFilter );

@@ -51,3 +51,8 @@ add_executable(FastNoiseDampedTests "damped/FastNoiseDampedTests.cpp")
 target_link_libraries(FastNoiseDampedTests PRIVATE FastNoise FastSIMD FastNoiseGradientProbe)
 
 add_test(NAME FastNoiseDampedTests COMMAND FastNoiseDampedTests)
+
+add_executable(FastNoiseErosionTests "erosion/FastNoiseErosionTests.cpp")
+target_link_libraries(FastNoiseErosionTests PRIVATE FastNoise FastSIMD)
+
+add_test(NAME FastNoiseErosionTests COMMAND FastNoiseErosionTests)

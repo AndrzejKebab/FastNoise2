@@ -1,4 +1,5 @@
-# The fork must keep every base node ID and name, and add FractalDamped as the last ID
+# The fork must keep every base node ID and name, and add its own nodes after them, in this order
+set(added_nodes FractalDamped ErosionFilter)
 file(STRINGS "${BASE}" base_lines)
 file(STRINGS "${FORK}" fork_lines)
 
@@ -6,7 +7,8 @@ list(GET base_lines 0 base_count_line)
 list(GET fork_lines 0 fork_count_line)
 string(REGEX REPLACE "count " "" base_count "${base_count_line}")
 string(REGEX REPLACE "count " "" fork_count "${fork_count_line}")
-math(EXPR expected_count "${base_count} + 1")
+list(LENGTH added_nodes added_count)
+math(EXPR expected_count "${base_count} + ${added_count}")
 
 if(NOT fork_count EQUAL expected_count)
     message(FATAL_ERROR "Node count ${fork_count}, expected ${expected_count}")
@@ -20,9 +22,14 @@ foreach(i RANGE 1 ${base_count})
     endif()
 endforeach()
 
-list(GET fork_lines ${expected_count} last_line)
-if(NOT last_line STREQUAL "${base_count} FractalDamped")
-    message(FATAL_ERROR "Last node is '${last_line}', expected '${base_count} FractalDamped'")
-endif()
+set(id ${base_count})
+foreach(name IN LISTS added_nodes)
+    math(EXPR line "${id} + 1")
+    list(GET fork_lines ${line} fork_line)
+    if(NOT fork_line STREQUAL "${id} ${name}")
+        message(FATAL_ERROR "Added node is '${fork_line}', expected '${id} ${name}'")
+    endif()
+    math(EXPR id "${id} + 1")
+endforeach()
 
-message(STATUS "${base_count} base nodes unchanged, FractalDamped is ID ${base_count}")
+message(STATUS "${base_count} base nodes unchanged, then ${added_nodes}")

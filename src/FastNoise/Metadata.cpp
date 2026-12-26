@@ -23,15 +23,15 @@ constexpr static std::nullptr_t gMetadataVectorSize = nullptr; // Invalid
 // Setting these values avoids needless vector resizing and oversizing on startup
 // Sadly there is no way to automate this as they fill up as part of static init
 template<>
-constexpr size_t gMetadataVectorSize<const Metadata*> = 48;
+constexpr size_t gMetadataVectorSize<const Metadata*> = 49;
 template<>
-constexpr size_t gMetadataVectorSize<const char*> = 102;
+constexpr size_t gMetadataVectorSize<const char*> = 103;
 template<>
-constexpr size_t gMetadataVectorSize<Metadata::MemberVariable> = 100;
+constexpr size_t gMetadataVectorSize<Metadata::MemberVariable> = 115;
 template<>
-constexpr size_t gMetadataVectorSize<Metadata::MemberNodeLookup> = 33;
+constexpr size_t gMetadataVectorSize<Metadata::MemberNodeLookup> = 34;
 template<>
-constexpr size_t gMetadataVectorSize<Metadata::MemberHybrid> = 61;
+constexpr size_t gMetadataVectorSize<Metadata::MemberHybrid> = 62;
 
 template<typename T>
 static std::vector<T>& GetVectorStorage()

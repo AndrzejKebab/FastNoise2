@@ -61,7 +61,8 @@ universal binaries on an Intel runner.
 
 ## Tests
 
-`FASTNOISE2_TESTS=ON` builds `FastNoiseDampedTests` and `FastNoiseRegressionDump`; see `tests/damped/README.md`.
+`FASTNOISE2_TESTS=ON` builds `FastNoiseDampedTests`, `FastNoiseErosionTests` and `FastNoiseRegressionDump`; see
+`tests/damped/README.md`.
 
 To compare against the base commit (`721400f`), build the dump against a base checkout first. Then pass the result
 directory to the fork's configure:

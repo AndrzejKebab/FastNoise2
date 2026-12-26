@@ -27,7 +27,7 @@ The traditional approach of generating noise types separately and combining them
 - Add, Subtract, Multiply, Divide, (Smooth)Min, (Smooth)Max, Fade, and more
 
 **Modifiers**
-- Remap, Terrace, Domain Scale/Offset/Rotate, and more
+- Remap, Terrace, Domain Scale/Offset/Rotate, Erosion Filter, and more
 
 **Domain Warping**
 - Gradient, Simplex, SuperSimplex

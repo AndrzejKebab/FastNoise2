@@ -120,6 +120,25 @@ jobs:
         name: windows-x64-test-output
         path: test-output.txt
 
+    - name: Provenance
+      shell: bash
+      run: |
+        mkdir -p windows-x64
+        cp build/Release/bin/FastNoise.dll test-output.txt windows-x64/
+        {
+          echo "commit: $GITHUB_SHA"
+          echo "job: $GITHUB_WORKFLOW / $GITHUB_JOB, run $GITHUB_RUN_ID"
+          echo "runner image: $ImageOS $ImageVersion"
+          echo "compiler: $(grep -h CMAKE_CXX_COMPILER_VERSION build/CMakeFiles/*/CMakeCXXCompiler.cmake | head -1)"
+          echo "configure: cmake -S . -B build -A x64 -T ClangCL -DBUILD_SHARED_LIBS=ON -DFASTNOISE2_TOOLS=OFF -DFASTNOISE2_TESTS=ON"
+          echo "build: cmake --build build --config Release"
+        } | tee windows-x64/PROVENANCE.txt
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: windows-x64-library
+        path: windows-x64
+
   macos:
     name: macOS universal
     runs-on: macos-latest
