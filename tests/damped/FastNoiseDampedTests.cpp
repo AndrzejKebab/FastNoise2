@@ -804,9 +804,9 @@ namespace
     {
         std::cout << "[9] metadata" << std::endl;
         const auto& all = FastNoise::Metadata::GetAll();
-        Check( all.size() == 48, "48 nodes registered, found " + std::to_string( all.size() ) );
+        Check( all.size() == 49, "49 nodes registered, found " + std::to_string( all.size() ) );
         const FastNoise::Metadata& meta = FastNoise::Metadata::Get<Damped>();
-        Check( meta.id == 47 && all[all.size() - 1] == &meta, "FractalDamped is the last ID" );
+        Check( meta.id == 47 && all[47] == &meta, "FractalDamped keeps its ID" );
         Check( std::strcmp( meta.name, "FractalDamped" ) == 0, "class name" );
         Check( FastNoise::Metadata::FormatMetadataNodeName( &meta ) == "Fractal Damped", "display name " + FastNoise::Metadata::FormatMetadataNodeName( &meta ) );
         Check( meta.groups.size() == 1 && std::strcmp( meta.groups[0], "Fractal" ) == 0, "group Fractal" );

@@ -35,7 +35,7 @@ namespace
     // Nodes added by the fork are not part of the base comparison
     bool IsForkOnlyNode( const FastNoise::Metadata* metadata )
     {
-        return std::strcmp( metadata->name, "FractalDamped" ) == 0;
+        return std::strcmp( metadata->name, "FractalDamped" ) == 0 || std::strcmp( metadata->name, "ErosionFilter" ) == 0;
     }
 
     const char* FeatureSetString( FastSIMD::FeatureSet featureSet )

@@ -19,3 +19,9 @@ the library node's `GenGradient` and the static `ValueGradient` functions once p
 | Around 1e6 cells | finite only; printed, not bounded | Positions resolve to 0.08–0.3 cells there, so the step floor (\|p\| / 2^21) replaces eps and every finite-difference variant samples the same rounded points (2D max 0.84, mean 0.17). |
 | One Approximate octave vs differences built by hand | 1e-5 | Same arithmetic, with the realised step `(p + eps) - p`. Run at 1e5 cells too, where p + eps rounds; it fails if a compiler folds the step back to eps. |
 | Auto vs explicit Perlin, zero slope vs `FractalFBm` | exact | Same operations. |
+
+# ErosionFilter tests
+
+`FastNoiseErosionTests` checks the rules of the `ErosionFilter` node: level ground moves to the fade target, gullies run
+down the slope and are equally wide at every angle, the ground has no step, the offset stays in the reach of the
+strength, and every SIMD level gives the same ground.
